@@ -91,5 +91,20 @@ export async function getOrCreateUserSettings(userEmail: string): Promise<UserSe
     settings = await createUserSettings(userEmail);
   }
 
-  return settings!;
+  return settings ?? {
+    user_email    : userEmail,
+    language      : "es",
+    widgets       : [
+      { id: "gmail",        enabled: true  },
+      { id: "tasks",        enabled: true  },
+      { id: "calendar",     enabled: true  },
+      { id: "storage",      enabled: true  },
+      { id: "recentFiles",  enabled: true  },
+    ],
+    notifications : [
+      { id: "push",     enabled: true  },
+      { id: "tasks",    enabled: true  },
+      { id: "calendar", enabled: false },
+    ],
+  };
 }
